@@ -1,0 +1,81 @@
+### 1. Listar os 10 chamados iniciais
+GET http://localhost:8080/chamados
+
+### 2. Consultar um chamado pelo ID
+GET http://localhost:8080/chamados/1
+
+### 3. Filtrar setor com letras misturadas
+GET http://localhost:8080/chamados/setor?nome=fInAnCeIrO
+
+### 4. Filtrar prioridade em minusculas
+GET http://localhost:8080/chamados/prioridade?nivel=alta
+
+### 5. Buscar parte do titulo em maiusculas
+GET http://localhost:8080/chamados/busca?texto=IMPRESSORA
+
+### 6. Alta prioridade ainda nao resolvidos
+GET http://localhost:8080/chamados/criticos
+
+### 7. Quantidades iniciais por status
+GET http://localhost:8080/chamados/resumo
+
+### 8. Busca sem correspondencia
+GET http://localhost:8080/chamados/busca?texto=projetor
+
+### 9. Setor sem correspondencia
+GET http://localhost:8080/chamados/setor?nome=Juridico
+
+### 10. ID inexistente
+GET http://localhost:8080/chamados/999
+
+### 11. Cadastrar um chamado (ID gerado: 11)
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Impressora travada",
+  "solicitante": "Marina Oliveira",
+  "setor": "Financeiro",
+  "prioridade": "ALTA",
+  "status": "ABERTO"
+}
+
+### 12. Verificar o chamado cadastrado
+GET http://localhost:8080/chamados/11
+
+### 13. Verificar resumo apos o cadastro
+GET http://localhost:8080/chamados/resumo
+
+### 14. Verificar novo chamado entre os criticos
+GET http://localhost:8080/chamados/criticos
+
+### 15. Tentar cadastrar com prioridade invalida (HTTP 400)
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "titulo": "Computador sem som",
+  "solicitante": "Pedro Silva",
+  "setor": "RH",
+  "prioridade": "URGENTE",
+  "status": "ABERTO"
+}
+
+### 16. ID enviado pelo cliente e ignorado (ID gerado: 12)
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{
+  "id": 1,
+  "titulo": "Computador sem som",
+  "solicitante": "Pedro Silva",
+  "setor": "RH",
+  "prioridade": "BAIXA",
+  "status": "EM_ANDAMENTO"
+}
+
+### 17. Verificar o segundo chamado cadastrado
+GET http://localhost:8080/chamados/12
+
+### 18. Resumo final: 5 abertos, 4 em andamento, 3 resolvidos, total 12
+GET http://localhost:8080/chamados/resumo
