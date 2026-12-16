@@ -1,708 +1,209 @@
-# Evidências dos testes
+# Evidências dos testes — Trabalho 02
 
-Requisições executadas em 09/11/2026, com a aplicação compilada e em execução local na porta 8080. As respostas abaixo foram obtidas da API; o JSON foi apenas formatado para leitura.
+Execução em 16/12/2026, com JDK 25, Spring Boot 4.1.1 e PostgreSQL 17.11. Compilação: mvnw.cmd -B clean package, com BUILD SUCCESS.
 
-Ambiente: JDK 25, Spring Boot 4.1.1 e Maven Wrapper. Compilação: `mvnw.cmd -B clean package` concluída com `BUILD SUCCESS`. Execução dos testes: `java -jar target/chamados-0.0.1-SNAPSHOT.jar`.
+O banco começou com 11 registros: dez chamados iniciais e um cadastro anterior (ID 15). As requisições seguem o roteiro de [requisicoes.http](requisicoes.http), usando os IDs retornados nesta execução.
 
-Para reproduzir, inicie a aplicação com os dados iniciais e execute [requisicoes.http](requisicoes.http) na ordem indicada. Não reinicie entre as requisições. Nos erros, o campo `timestamp` muda a cada execução; a ordem das propriedades JSON também pode variar.
+## 1. Listagem
 
-## 1. Listar os 10 chamados iniciais
-
-Requisição:
-
-```http
 GET http://localhost:8080/chamados
-```
 
-Resposta:
+HTTP 200. Retornou os 11 chamados do banco.
 
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
-
-```json
 [
-  {
-    "id": 1,
-    "titulo": "Computador nao liga",
-    "solicitante": "Ana Souza",
-    "setor": "Financeiro",
-    "prioridade": "ALTA",
-    "status": "ABERTO"
-  },
-  {
-    "id": 2,
-    "titulo": "Impressora sem tinta",
-    "solicitante": "Bruno Lima",
-    "setor": "RH",
-    "prioridade": "BAIXA",
-    "status": "ABERTO"
-  },
-  {
-    "id": 3,
-    "titulo": "Rede indisponivel",
-    "solicitante": "Carla Santos",
-    "setor": "Vendas",
-    "prioridade": "ALTA",
-    "status": "EM_ANDAMENTO"
-  },
-  {
-    "id": 4,
-    "titulo": "Conta de acesso bloqueada",
-    "solicitante": "Diego Alves",
-    "setor": "Financeiro",
-    "prioridade": "MEDIA",
-    "status": "RESOLVIDO"
-  },
-  {
-    "id": 5,
-    "titulo": "Computador lento",
-    "solicitante": "Elisa Costa",
-    "setor": "Marketing",
-    "prioridade": "MEDIA",
-    "status": "EM_ANDAMENTO"
-  },
-  {
-    "id": 6,
-    "titulo": "Impressora nao conecta",
-    "solicitante": "Felipe Rocha",
-    "setor": "Financeiro",
-    "prioridade": "ALTA",
-    "status": "RESOLVIDO"
-  },
-  {
-    "id": 7,
-    "titulo": "Troca de teclado",
-    "solicitante": "Gabriela Dias",
-    "setor": "RH",
-    "prioridade": "BAIXA",
-    "status": "RESOLVIDO"
-  },
-  {
-    "id": 8,
-    "titulo": "Sem acesso ao e-mail",
-    "solicitante": "Hugo Martins",
-    "setor": "Vendas",
-    "prioridade": "ALTA",
-    "status": "ABERTO"
-  },
-  {
-    "id": 9,
-    "titulo": "Wi-Fi instavel",
-    "solicitante": "Isabela Melo",
-    "setor": "Marketing",
-    "prioridade": "MEDIA",
-    "status": "ABERTO"
-  },
-  {
-    "id": 10,
-    "titulo": "Instalar impressora",
-    "solicitante": "Joao Pereira",
-    "setor": "TI",
-    "prioridade": "BAIXA",
-    "status": "EM_ANDAMENTO"
-  }
+  {"id": 15, "titulo": "Computador sem som", "solicitante": "Pedro Silva", "setor": "RH", "prioridade": "BAIXA", "status": "EM_ANDAMENTO"},
+  {"id": 1, "titulo": "Computador nao liga", "solicitante": "Ana Souza", "setor": "Financeiro", "prioridade": "ALTA", "status": "ABERTO"},
+  {"id": 2, "titulo": "Impressora sem tinta", "solicitante": "Bruno Lima", "setor": "RH", "prioridade": "BAIXA", "status": "ABERTO"},
+  {"id": 3, "titulo": "Rede indisponivel", "solicitante": "Carla Santos", "setor": "Vendas", "prioridade": "ALTA", "status": "EM_ANDAMENTO"},
+  {"id": 4, "titulo": "Conta de acesso bloqueada", "solicitante": "Diego Alves", "setor": "Financeiro", "prioridade": "MEDIA", "status": "RESOLVIDO"},
+  {"id": 5, "titulo": "Computador lento", "solicitante": "Elisa Costa", "setor": "Marketing", "prioridade": "MEDIA", "status": "EM_ANDAMENTO"},
+  {"id": 6, "titulo": "Impressora nao conecta", "solicitante": "Felipe Rocha", "setor": "Financeiro", "prioridade": "ALTA", "status": "RESOLVIDO"},
+  {"id": 7, "titulo": "Troca de teclado", "solicitante": "Gabriela Dias", "setor": "RH", "prioridade": "BAIXA", "status": "RESOLVIDO"},
+  {"id": 8, "titulo": "Sem acesso ao e-mail", "solicitante": "Hugo Martins", "setor": "Vendas", "prioridade": "ALTA", "status": "ABERTO"},
+  {"id": 9, "titulo": "Wi-Fi instavel", "solicitante": "Isabela Melo", "setor": "Marketing", "prioridade": "MEDIA", "status": "ABERTO"},
+  {"id": 10, "titulo": "Instalar impressora", "solicitante": "Joao Pereira", "setor": "TI", "prioridade": "BAIXA", "status": "EM_ANDAMENTO"}
 ]
-```
 
-Retornou os 10 chamados iniciais, com IDs distintos e setores, prioridades e status variados.
+## 2. Consulta por ID
 
-## 2. Consultar um chamado pelo ID
-
-Requisição:
-
-```http
 GET http://localhost:8080/chamados/1
-```
 
-Resposta:
+HTTP 200. Retornou o chamado de ID 1.
 
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
+{"id": 1, "titulo": "Computador nao liga", "solicitante": "Ana Souza", "setor": "Financeiro", "prioridade": "ALTA", "status": "ABERTO"}
 
-```json
-{
-  "id": 1,
-  "titulo": "Computador nao liga",
-  "solicitante": "Ana Souza",
-  "setor": "Financeiro",
-  "prioridade": "ALTA",
-  "status": "ABERTO"
-}
-```
+## 3. Filtro por setor
 
-Retornou somente o chamado de ID 1.
-
-## 3. Filtrar setor com letras misturadas
-
-Requisição:
-
-```http
 GET http://localhost:8080/chamados/setor?nome=fInAnCeIrO
-```
 
-Resposta:
+HTTP 200. Retornou os IDs 1, 4 e 6, ignorando maiúsculas e minúsculas.
 
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
-
-```json
 [
-  {
-    "id": 1,
-    "titulo": "Computador nao liga",
-    "solicitante": "Ana Souza",
-    "setor": "Financeiro",
-    "prioridade": "ALTA",
-    "status": "ABERTO"
-  },
-  {
-    "id": 4,
-    "titulo": "Conta de acesso bloqueada",
-    "solicitante": "Diego Alves",
-    "setor": "Financeiro",
-    "prioridade": "MEDIA",
-    "status": "RESOLVIDO"
-  },
-  {
-    "id": 6,
-    "titulo": "Impressora nao conecta",
-    "solicitante": "Felipe Rocha",
-    "setor": "Financeiro",
-    "prioridade": "ALTA",
-    "status": "RESOLVIDO"
-  }
+  {"id": 1, "titulo": "Computador nao liga", "solicitante": "Ana Souza", "setor": "Financeiro", "prioridade": "ALTA", "status": "ABERTO"},
+  {"id": 4, "titulo": "Conta de acesso bloqueada", "solicitante": "Diego Alves", "setor": "Financeiro", "prioridade": "MEDIA", "status": "RESOLVIDO"},
+  {"id": 6, "titulo": "Impressora nao conecta", "solicitante": "Felipe Rocha", "setor": "Financeiro", "prioridade": "ALTA", "status": "RESOLVIDO"}
 ]
-```
 
-Retornou os IDs 1, 4 e 6 do Financeiro, ignorando as diferenças entre maiúsculas e minúsculas.
+## 4. Filtro por prioridade
 
-## 4. Filtrar prioridade em minusculas
-
-Requisição:
-
-```http
 GET http://localhost:8080/chamados/prioridade?nivel=alta
-```
 
-Resposta:
+HTTP 200. Retornou os IDs 1, 3, 6 e 8, de prioridade ALTA.
 
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
-
-```json
 [
-  {
-    "id": 1,
-    "titulo": "Computador nao liga",
-    "solicitante": "Ana Souza",
-    "setor": "Financeiro",
-    "prioridade": "ALTA",
-    "status": "ABERTO"
-  },
-  {
-    "id": 3,
-    "titulo": "Rede indisponivel",
-    "solicitante": "Carla Santos",
-    "setor": "Vendas",
-    "prioridade": "ALTA",
-    "status": "EM_ANDAMENTO"
-  },
-  {
-    "id": 6,
-    "titulo": "Impressora nao conecta",
-    "solicitante": "Felipe Rocha",
-    "setor": "Financeiro",
-    "prioridade": "ALTA",
-    "status": "RESOLVIDO"
-  },
-  {
-    "id": 8,
-    "titulo": "Sem acesso ao e-mail",
-    "solicitante": "Hugo Martins",
-    "setor": "Vendas",
-    "prioridade": "ALTA",
-    "status": "ABERTO"
-  }
+  {"id": 1, "titulo": "Computador nao liga", "solicitante": "Ana Souza", "setor": "Financeiro", "prioridade": "ALTA", "status": "ABERTO"},
+  {"id": 3, "titulo": "Rede indisponivel", "solicitante": "Carla Santos", "setor": "Vendas", "prioridade": "ALTA", "status": "EM_ANDAMENTO"},
+  {"id": 6, "titulo": "Impressora nao conecta", "solicitante": "Felipe Rocha", "setor": "Financeiro", "prioridade": "ALTA", "status": "RESOLVIDO"},
+  {"id": 8, "titulo": "Sem acesso ao e-mail", "solicitante": "Hugo Martins", "setor": "Vendas", "prioridade": "ALTA", "status": "ABERTO"}
 ]
-```
 
-Retornou os quatro chamados de prioridade ALTA.
+## 5. Busca por título
 
-## 5. Buscar parte do titulo em maiusculas
-
-Requisição:
-
-```http
 GET http://localhost:8080/chamados/busca?texto=IMPRESSORA
-```
 
-Resposta:
+HTTP 200. Retornou os IDs 2, 6 e 10, com impressora no título.
 
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
-
-```json
 [
-  {
-    "id": 2,
-    "titulo": "Impressora sem tinta",
-    "solicitante": "Bruno Lima",
-    "setor": "RH",
-    "prioridade": "BAIXA",
-    "status": "ABERTO"
-  },
-  {
-    "id": 6,
-    "titulo": "Impressora nao conecta",
-    "solicitante": "Felipe Rocha",
-    "setor": "Financeiro",
-    "prioridade": "ALTA",
-    "status": "RESOLVIDO"
-  },
-  {
-    "id": 10,
-    "titulo": "Instalar impressora",
-    "solicitante": "Joao Pereira",
-    "setor": "TI",
-    "prioridade": "BAIXA",
-    "status": "EM_ANDAMENTO"
-  }
+  {"id": 2, "titulo": "Impressora sem tinta", "solicitante": "Bruno Lima", "setor": "RH", "prioridade": "BAIXA", "status": "ABERTO"},
+  {"id": 6, "titulo": "Impressora nao conecta", "solicitante": "Felipe Rocha", "setor": "Financeiro", "prioridade": "ALTA", "status": "RESOLVIDO"},
+  {"id": 10, "titulo": "Instalar impressora", "solicitante": "Joao Pereira", "setor": "TI", "prioridade": "BAIXA", "status": "EM_ANDAMENTO"}
 ]
-```
 
-Retornou os IDs 2, 6 e 10, com títulos contendo 'impressora'.
+## 6. Chamados críticos
 
-## 6. Alta prioridade ainda nao resolvidos
-
-Requisição:
-
-```http
 GET http://localhost:8080/chamados/criticos
-```
 
-Resposta:
+HTTP 200. Retornou os IDs 1, 3 e 8, de prioridade ALTA e não resolvidos.
 
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
-
-```json
 [
-  {
-    "id": 1,
-    "titulo": "Computador nao liga",
-    "solicitante": "Ana Souza",
-    "setor": "Financeiro",
-    "prioridade": "ALTA",
-    "status": "ABERTO"
-  },
-  {
-    "id": 3,
-    "titulo": "Rede indisponivel",
-    "solicitante": "Carla Santos",
-    "setor": "Vendas",
-    "prioridade": "ALTA",
-    "status": "EM_ANDAMENTO"
-  },
-  {
-    "id": 8,
-    "titulo": "Sem acesso ao e-mail",
-    "solicitante": "Hugo Martins",
-    "setor": "Vendas",
-    "prioridade": "ALTA",
-    "status": "ABERTO"
-  }
+  {"id": 1, "titulo": "Computador nao liga", "solicitante": "Ana Souza", "setor": "Financeiro", "prioridade": "ALTA", "status": "ABERTO"},
+  {"id": 3, "titulo": "Rede indisponivel", "solicitante": "Carla Santos", "setor": "Vendas", "prioridade": "ALTA", "status": "EM_ANDAMENTO"},
+  {"id": 8, "titulo": "Sem acesso ao e-mail", "solicitante": "Hugo Martins", "setor": "Vendas", "prioridade": "ALTA", "status": "ABERTO"}
 ]
-```
 
-Retornou os IDs 1, 3 e 8. Todos têm prioridade ALTA e estão abertos ou em andamento.
+## 7. Resumo por status
 
-## 7. Quantidades iniciais por status
-
-Requisição:
-
-```http
 GET http://localhost:8080/chamados/resumo
-```
 
-Resposta:
+HTTP 200. Contou 4 abertos, 4 em andamento e 3 resolvidos.
 
-```http
-HTTP/1.1 200
+{"resolvidos": 3, "emAndamento": 4, "total": 11, "abertos": 4}
+
+## 8. Cadastro
+
+POST http://localhost:8080/chamados
 Content-Type: application/json
-```
 
-```json
-{
-  "abertos": 4,
-  "total": 10,
-  "emAndamento": 3,
-  "resolvidos": 3
-}
-```
+{"titulo": "Impressora travada", "solicitante": "Marina Oliveira", "setor": "Financeiro", "prioridade": "ALTA", "status": "ABERTO"}
 
-Contou 4 abertos, 3 em andamento e 3 resolvidos, somando os 10 chamados iniciais.
+HTTP 201. Criou o chamado com ID 16.
 
-## 8. Busca sem correspondencia
+{"id": 16, "titulo": "Impressora travada", "solicitante": "Marina Oliveira", "setor": "Financeiro", "prioridade": "ALTA", "status": "ABERTO"}
 
-Requisição:
+## 9. Atualização
 
-```http
+PUT http://localhost:8080/chamados/16
+Content-Type: application/json
+
+{"titulo": "Impressora reparada", "solicitante": "Marina Oliveira", "setor": "TI", "prioridade": "BAIXA", "status": "RESOLVIDO"}
+
+HTTP 200. Alterou os dados e manteve o ID 16.
+
+{"id": 16, "titulo": "Impressora reparada", "solicitante": "Marina Oliveira", "setor": "TI", "prioridade": "BAIXA", "status": "RESOLVIDO"}
+
+## 10. Consulta após atualização
+
+GET http://localhost:8080/chamados/16
+
+HTTP 200. Confirmou os dados alterados pelo PUT.
+
+{"id": 16, "titulo": "Impressora reparada", "solicitante": "Marina Oliveira", "setor": "TI", "prioridade": "BAIXA", "status": "RESOLVIDO"}
+
+## 11. Exclusão
+
+DELETE http://localhost:8080/chamados/16
+
+HTTP 204. Removeu o chamado, sem corpo de resposta.
+
+## 12. Consulta do chamado excluído
+
+GET http://localhost:8080/chamados/16
+
+HTTP 404. O chamado excluído não foi encontrado.
+
+{"timestamp": "2026-12-16T20:47:36.686Z", "status": 404, "error": "Not Found", "path": "/chamados/16"}
+
+## 13. Atualização de ID inexistente
+
+PUT http://localhost:8080/chamados/16
+Content-Type: application/json
+
+{"titulo": "Impressora reparada", "solicitante": "Marina Oliveira", "setor": "TI", "prioridade": "BAIXA", "status": "RESOLVIDO"}
+
+HTTP 404. Não criou outro registro para o ID inexistente.
+
+{"timestamp": "2026-12-16T20:47:36.693Z", "status": 404, "error": "Not Found", "path": "/chamados/16"}
+
+## 14. Exclusão de ID inexistente
+
+DELETE http://localhost:8080/chamados/16
+
+HTTP 404. O chamado já havia sido excluído.
+
+{"timestamp": "2026-12-16T20:47:36.698Z", "status": 404, "error": "Not Found", "path": "/chamados/16"}
+
+## 15. Cadastro inválido
+
+POST http://localhost:8080/chamados
+Content-Type: application/json
+
+{"titulo": "Computador sem som", "solicitante": "Pedro Silva", "setor": "RH", "prioridade": "URGENTE", "status": "ABERTO"}
+
+HTTP 400. Rejeitou a prioridade URGENTE.
+
+{"timestamp": "2026-12-16T20:47:36.702Z", "status": 400, "error": "Bad Request", "path": "/chamados"}
+
+## 16. Busca sem resultado
+
 GET http://localhost:8080/chamados/busca?texto=projetor
-```
 
-Resposta:
+HTTP 200. Retornou lista vazia.
 
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
-
-```json
 []
-```
 
-Nenhum título contém projetor. O retorno foi HTTP 200 com lista vazia.
+## 17. Cadastro para verificar a persistência
 
-## 9. Setor sem correspondencia
-
-Requisição:
-
-```http
-GET http://localhost:8080/chamados/setor?nome=Juridico
-```
-
-Resposta:
-
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
-
-```json
-[]
-```
-
-Nenhum chamado pertence ao setor Jurídico. O retorno foi HTTP 200 com lista vazia.
-
-## 10. ID inexistente
-
-Requisição:
-
-```http
-GET http://localhost:8080/chamados/999
-```
-
-Resposta:
-
-```http
-HTTP/1.1 404
-Content-Type: application/json
-```
-
-```json
-{
-  "timestamp": "2026-11-09T16:01:16.674Z",
-  "status": 404,
-  "error": "Not Found",
-  "path": "/chamados/999"
-}
-```
-
-O chamado de ID 999 não existe. A API respondeu com HTTP 404.
-
-## 11. Cadastrar um chamado (ID gerado: 11)
-
-Requisição:
-
-```http
 POST http://localhost:8080/chamados
 Content-Type: application/json
 
-{
-  "titulo": "Impressora travada",
-  "solicitante": "Marina Oliveira",
-  "setor": "Financeiro",
-  "prioridade": "ALTA",
-  "status": "ABERTO"
-}
-```
+{"titulo": "Computador sem som", "solicitante": "Pedro Silva", "setor": "RH", "prioridade": "BAIXA", "status": "EM_ANDAMENTO"}
 
-Resposta:
+HTTP 201. Criou o chamado com ID 17.
 
-```http
-HTTP/1.1 201
-Content-Type: application/json
-```
+{"id": 17, "titulo": "Computador sem som", "solicitante": "Pedro Silva", "setor": "RH", "prioridade": "BAIXA", "status": "EM_ANDAMENTO"}
 
-```json
-{
-  "id": 11,
-  "titulo": "Impressora travada",
-  "solicitante": "Marina Oliveira",
-  "setor": "Financeiro",
-  "prioridade": "ALTA",
-  "status": "ABERTO"
-}
-```
+## 18. Consulta antes de reiniciar
 
-O chamado foi criado com HTTP 201 e recebeu o ID 11.
+GET http://localhost:8080/chamados/17
 
-## 12. Verificar o chamado cadastrado
+HTTP 200. O chamado estava disponível antes do reinício.
 
-Requisição:
+{"id": 17, "titulo": "Computador sem som", "solicitante": "Pedro Silva", "setor": "RH", "prioridade": "BAIXA", "status": "EM_ANDAMENTO"}
 
-```http
-GET http://localhost:8080/chamados/11
-```
+## 19. Consulta após reiniciar
 
-Resposta:
+A API foi encerrada após a consulta anterior e iniciada novamente. O PostgreSQL continuou ativo.
 
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
+GET http://localhost:8080/chamados/17
 
-```json
-{
-  "id": 11,
-  "titulo": "Impressora travada",
-  "solicitante": "Marina Oliveira",
-  "setor": "Financeiro",
-  "prioridade": "ALTA",
-  "status": "ABERTO"
-}
-```
+HTTP 200. O mesmo chamado continuou disponível depois do reinício.
 
-A consulta recuperou o chamado de ID 11 com todos os dados enviados no POST.
+{"id": 17, "titulo": "Computador sem som", "solicitante": "Pedro Silva", "setor": "RH", "prioridade": "BAIXA", "status": "EM_ANDAMENTO"}
 
-## 13. Verificar resumo apos o cadastro
+## 20. Resumo após reiniciar
 
-Requisição:
-
-```http
 GET http://localhost:8080/chamados/resumo
-```
 
-Resposta:
+HTTP 200. Manteve 12 registros, sem repetir a carga inicial.
 
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
-
-```json
-{
-  "abertos": 5,
-  "total": 11,
-  "emAndamento": 3,
-  "resolvidos": 3
-}
-```
-
-O cadastro aumentou os abertos de 4 para 5 e o total de 10 para 11.
-
-## 14. Verificar novo chamado entre os criticos
-
-Requisição:
-
-```http
-GET http://localhost:8080/chamados/criticos
-```
-
-Resposta:
-
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
-
-```json
-[
-  {
-    "id": 1,
-    "titulo": "Computador nao liga",
-    "solicitante": "Ana Souza",
-    "setor": "Financeiro",
-    "prioridade": "ALTA",
-    "status": "ABERTO"
-  },
-  {
-    "id": 3,
-    "titulo": "Rede indisponivel",
-    "solicitante": "Carla Santos",
-    "setor": "Vendas",
-    "prioridade": "ALTA",
-    "status": "EM_ANDAMENTO"
-  },
-  {
-    "id": 8,
-    "titulo": "Sem acesso ao e-mail",
-    "solicitante": "Hugo Martins",
-    "setor": "Vendas",
-    "prioridade": "ALTA",
-    "status": "ABERTO"
-  },
-  {
-    "id": 11,
-    "titulo": "Impressora travada",
-    "solicitante": "Marina Oliveira",
-    "setor": "Financeiro",
-    "prioridade": "ALTA",
-    "status": "ABERTO"
-  }
-]
-```
-
-O ID 11 passou a aparecer na lista de críticos porque tem prioridade ALTA e status ABERTO.
-
-## 15. Tentar cadastrar com prioridade invalida (HTTP 400)
-
-Requisição:
-
-```http
-POST http://localhost:8080/chamados
-Content-Type: application/json
-
-{
-  "titulo": "Computador sem som",
-  "solicitante": "Pedro Silva",
-  "setor": "RH",
-  "prioridade": "URGENTE",
-  "status": "ABERTO"
-}
-```
-
-Resposta:
-
-```http
-HTTP/1.1 400
-Content-Type: application/json
-```
-
-```json
-{
-  "timestamp": "2026-11-09T16:01:16.792Z",
-  "status": 400,
-  "error": "Bad Request",
-  "path": "/chamados"
-}
-```
-
-URGENTE não é uma prioridade permitida. O cadastro foi rejeitado com HTTP 400, sem inserir dados nem consumir um ID.
-
-## 16. ID enviado pelo cliente e ignorado (ID gerado: 12)
-
-Requisição:
-
-```http
-POST http://localhost:8080/chamados
-Content-Type: application/json
-
-{
-  "id": 1,
-  "titulo": "Computador sem som",
-  "solicitante": "Pedro Silva",
-  "setor": "RH",
-  "prioridade": "BAIXA",
-  "status": "EM_ANDAMENTO"
-}
-```
-
-Resposta:
-
-```http
-HTTP/1.1 201
-Content-Type: application/json
-```
-
-```json
-{
-  "id": 12,
-  "titulo": "Computador sem som",
-  "solicitante": "Pedro Silva",
-  "setor": "RH",
-  "prioridade": "BAIXA",
-  "status": "EM_ANDAMENTO"
-}
-```
-
-O ID 1 enviado no JSON foi desconsiderado. O servidor gerou o ID 12 e retornou HTTP 201, preservando o chamado original.
-
-## 17. Verificar o segundo chamado cadastrado
-
-Requisição:
-
-```http
-GET http://localhost:8080/chamados/12
-```
-
-Resposta:
-
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
-
-```json
-{
-  "id": 12,
-  "titulo": "Computador sem som",
-  "solicitante": "Pedro Silva",
-  "setor": "RH",
-  "prioridade": "BAIXA",
-  "status": "EM_ANDAMENTO"
-}
-```
-
-A consulta recuperou o segundo cadastro com ID 12 e status EM_ANDAMENTO.
-
-## 18. Resumo final: 5 abertos, 4 em andamento, 3 resolvidos, total 12
-
-Requisição:
-
-```http
-GET http://localhost:8080/chamados/resumo
-```
-
-Resposta:
-
-```http
-HTTP/1.1 200
-Content-Type: application/json
-```
-
-```json
-{
-  "abertos": 5,
-  "total": 12,
-  "emAndamento": 4,
-  "resolvidos": 3
-}
-```
-
-O resumo terminou com 5 abertos, 4 em andamento, 3 resolvidos e total de 12. O cadastro inválido não alterou as contagens.
-
-## Verificação após reiniciar
-
-Depois das 18 requisições, a aplicação foi encerrada e iniciada novamente. `GET /chamados/resumo` voltou a retornar HTTP 200 com o JSON abaixo, e `GET /chamados/11` retornou HTTP 404. Isso confirma que os cadastros existiam apenas na memória.
-
-```json
-{
-  "total": 10,
-  "abertos": 4,
-  "resolvidos": 3,
-  "emAndamento": 3
-}
-```
+{"emAndamento": 5, "resolvidos": 3, "abertos": 4, "total": 12}

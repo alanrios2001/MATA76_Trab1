@@ -1,34 +1,25 @@
-### 1. Listar os 10 chamados iniciais
+### 1. Listar chamados (200; dez registros em um banco novo)
 GET http://localhost:8080/chamados
 
-### 2. Consultar um chamado pelo ID
+### 2. Consultar por ID (200; use um ID da listagem)
 GET http://localhost:8080/chamados/1
 
-### 3. Filtrar setor com letras misturadas
+### 3. Filtrar setor ignorando maiusculas e minusculas (200)
 GET http://localhost:8080/chamados/setor?nome=fInAnCeIrO
 
-### 4. Filtrar prioridade em minusculas
+### 4. Filtrar prioridade (200)
 GET http://localhost:8080/chamados/prioridade?nivel=alta
 
-### 5. Buscar parte do titulo em maiusculas
+### 5. Buscar parte do titulo (200)
 GET http://localhost:8080/chamados/busca?texto=IMPRESSORA
 
-### 6. Alta prioridade ainda nao resolvidos
+### 6. Listar chamados criticos (200)
 GET http://localhost:8080/chamados/criticos
 
-### 7. Quantidades iniciais por status
+### 7. Resumir por status (200)
 GET http://localhost:8080/chamados/resumo
 
-### 8. Busca sem correspondencia
-GET http://localhost:8080/chamados/busca?texto=projetor
-
-### 9. Setor sem correspondencia
-GET http://localhost:8080/chamados/setor?nome=Juridico
-
-### 10. ID inexistente
-GET http://localhost:8080/chamados/999
-
-### 11. Cadastrar um chamado (ID gerado: 11)
+### 8. Cadastrar um chamado (201; use o ID retornado no lugar de 11)
 POST http://localhost:8080/chamados
 Content-Type: application/json
 
@@ -40,16 +31,43 @@ Content-Type: application/json
   "status": "ABERTO"
 }
 
-### 12. Verificar o chamado cadastrado
+### 9. Atualizar o mesmo chamado (200; o ID deve ser mantido)
+PUT http://localhost:8080/chamados/11
+Content-Type: application/json
+
+{
+  "titulo": "Impressora reparada",
+  "solicitante": "Marina Oliveira",
+  "setor": "TI",
+  "prioridade": "BAIXA",
+  "status": "RESOLVIDO"
+}
+
+### 10. Consultar a atualizacao (200)
 GET http://localhost:8080/chamados/11
 
-### 13. Verificar resumo apos o cadastro
-GET http://localhost:8080/chamados/resumo
+### 11. Excluir o chamado (204, sem corpo)
+DELETE http://localhost:8080/chamados/11
 
-### 14. Verificar novo chamado entre os criticos
-GET http://localhost:8080/chamados/criticos
+### 12. Consultar o chamado excluido (404)
+GET http://localhost:8080/chamados/11
 
-### 15. Tentar cadastrar com prioridade invalida (HTTP 400)
+### 13. Tentar atualizar o chamado excluido (404)
+PUT http://localhost:8080/chamados/11
+Content-Type: application/json
+
+{
+  "titulo": "Impressora reparada",
+  "solicitante": "Marina Oliveira",
+  "setor": "TI",
+  "prioridade": "BAIXA",
+  "status": "RESOLVIDO"
+}
+
+### 14. Tentar excluir novamente (404)
+DELETE http://localhost:8080/chamados/11
+
+### 15. Cadastro invalido (400)
 POST http://localhost:8080/chamados
 Content-Type: application/json
 
@@ -61,12 +79,14 @@ Content-Type: application/json
   "status": "ABERTO"
 }
 
-### 16. ID enviado pelo cliente e ignorado (ID gerado: 12)
+### 16. Busca sem correspondencia (200 com lista vazia)
+GET http://localhost:8080/chamados/busca?texto=projetor
+
+### 17. Cadastrar para testar a persistencia (201; use o ID retornado no lugar de 12)
 POST http://localhost:8080/chamados
 Content-Type: application/json
 
 {
-  "id": 1,
   "titulo": "Computador sem som",
   "solicitante": "Pedro Silva",
   "setor": "RH",
@@ -74,8 +94,11 @@ Content-Type: application/json
   "status": "EM_ANDAMENTO"
 }
 
-### 17. Verificar o segundo chamado cadastrado
+### 18. Consultar antes de reiniciar (200)
 GET http://localhost:8080/chamados/12
 
-### 18. Resumo final: 5 abertos, 4 em andamento, 3 resolvidos, total 12
+### 19. Pare apenas a API, inicie novamente e consulte o mesmo ID (200)
+GET http://localhost:8080/chamados/12
+
+### 20. Conferir resumo apos o reinicio (200)
 GET http://localhost:8080/chamados/resumo
