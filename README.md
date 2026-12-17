@@ -6,7 +6,9 @@
 
 Na primeira execução, crie o banco:
 
+```cmd
 docker run -d --name mata76-db -e POSTGRES_DB=mata76 -e POSTGRES_USER=mata76 -e POSTGRES_PASSWORD=mata76 -p 5433:5432 -v mata76_pgdata:/var/lib/postgresql/data postgres:17
+```
 
 Se o contêiner já existir, use docker start mata76-db.
 
@@ -14,13 +16,16 @@ A conexão fica em src/main/resources/application.properties: banco mata76, port
 
 Na pasta do projeto, execute no Windows:
 
+```cmd
 .\mvnw.cmd spring-boot:run
+```
 
 No Linux/macOS:
 
+```cmd
 chmod +x mvnw
 ./mvnw spring-boot:run
-
+```
 A API fica em http://localhost:8080/chamados. Para encerrar, pressione Ctrl+C. Para parar o banco, use docker stop mata76-db.
 
 O roteiro está em [requisicoes.http](requisicoes.http) e os resultados em [EVIDENCIAS.md](EVIDENCIAS.md).
